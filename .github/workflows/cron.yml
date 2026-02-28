@@ -1,0 +1,17 @@
+name: Run Coze Workflow
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Coze API
+        run: |
+          curl -X POST https://g6m4j9m2s5.coze.site/run \
+          -H "Authorization: Bearer ${{ secrets.COZE_TOKEN }}" \
+          -H "Content-Type: application/json" \
+          -d '{"max_emails": 10}'
